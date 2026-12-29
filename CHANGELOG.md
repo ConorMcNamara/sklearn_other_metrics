@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modernized test suite with better organization and fixtures
 
 ### Fixed
+- `markedness_score` now accepts NumPy integer labels for `positive_class` in multiclass problems.
 - Type annotation inconsistencies in function signatures
 - Improved error handling and exception specificity
 
