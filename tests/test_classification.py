@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from typing import Any
 
+import numpy as np
 import pytest
 
 from sklearn_other_metrics import (
@@ -370,6 +371,7 @@ class TestMarkednessScore:
         [
             ([1, 0, 1, 0], [1, 0, 0, 1], True, None, 0.0),
             ([1, 1, 2, 2, 3, 3], [1, 2, 3, 3, 2, 1], False, 2, -0.5),
+            ([0, 1, 2, 1], [0, 1, 2, 2], False, np.int64(1), 2 / 3),
         ],
     )
     def test_markedness_calculation(
@@ -377,7 +379,7 @@ class TestMarkednessScore:
         y_true: Sequence[int],
         y_pred: Sequence[int],
         is_binary: bool,
-        positive_class: int | None,
+        positive_class: int | np.integer | None,
         expected: float,
     ) -> None:
         """Test markedness score calculation."""

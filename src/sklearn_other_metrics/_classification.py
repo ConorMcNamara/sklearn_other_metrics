@@ -268,7 +268,7 @@ def negative_predictive_score(
     y_true: Sequence[int] | np.ndarray | pd.Series,
     y_pred: Sequence[int] | np.ndarray | pd.Series,
     is_binary: bool = True,
-    positive_class: str | int | None = None,
+    positive_class: str | int | np.integer | None = None,
 ) -> float:
     """Calculate the negative predictive value.
 
@@ -283,7 +283,7 @@ def negative_predictive_score(
         The predicted values of our model
     is_binary : bool, default = True
         Whether our problem is a binary classification or a multiclassification problem
-    positive_class : int or str, default=None
+    positive_class : int, numpy.integer or str, default=None
         If problem=='multiclass' then the class we are denoting as 'success' or 'positive' (i.e., the one marked as a 1).
 
     Returns
@@ -293,7 +293,7 @@ def negative_predictive_score(
     Raises
     ------
     TypeError
-        If positive_class is not str or int.
+        If positive_class is not a string or an integer.
     ValueError
         If positive_class is None for multiclass problem.
     """
@@ -802,7 +802,7 @@ def markedness_score(
     y_true: Sequence[int] | np.ndarray | pd.Series,
     y_pred: Sequence[int] | np.ndarray | pd.Series,
     is_binary: bool = True,
-    positive_class: str | int | None = None,
+    positive_class: str | int | np.integer | None = None,
 ) -> float:
     """Calculate the markedness score, or the precision + negative predictive score - 1.
 
@@ -814,7 +814,7 @@ def markedness_score(
         The predicted values of our model
     is_binary : bool, default = True
         Whether our problem is a binary classification or a multiclassification problem
-    positive_class : int or str, default=None
+    positive_class : int, numpy.integer or str, default=None
         If problem=='multiclass' then the class we are denoting as 'success' or 'positive' (i.e., the one marked as a 1).
 
     Returns
@@ -826,7 +826,7 @@ def markedness_score(
         y_true: Sequence[int] | np.ndarray | pd.Series,
         y_pred: Sequence[int] | np.ndarray | pd.Series,
         is_binary: bool = True,
-        positive_class: str | int | None = None,
+        positive_class: str | int | np.integer | None = None,
     ) -> float:
         # scikit-learn 1.9 inserted unique_labels_ as the 2nd return value, so index from the end to
         # support both the 4-tuple (<1.9) and 5-tuple (>=1.9) layouts; sample_weight is always last.
@@ -836,7 +836,7 @@ def markedness_score(
             tp, fp, _fn, _tn = get_classification_labels(y_true, y_pred)
         else:
             if positive_class is not None:
-                if isinstance(positive_class, str | int):
+                if isinstance(positive_class, str | int | np.integer):
                     new_y_true = np.where(y_true == positive_class, 1, 0)
                     new_y_pred = np.where(y_pred == positive_class, 1, 0)
                     tp, fp, _fn, _tn = get_classification_labels(new_y_true, new_y_pred)
